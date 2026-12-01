@@ -11,7 +11,6 @@ const {
   Product,
   Inventory,
   StockMovement,
-  Notification,
   User,
 } = require('../models');
 
@@ -220,18 +219,6 @@ const reviewReturnRequest = async (returnRequestId, status, notes = '', resoluti
   }
 
   await returnReq.save();
-
-  // Notify customer
-  const resolutionNote = resolution ? ` Resolution: ${resolution.toUpperCase()}.` : '';
-  const customNotes = notes ? ` Note: ${notes}` : '';
-  await Notification.create({
-    userId: returnReq.user_id,
-    user_id: returnReq.user_id,
-    title: `Return Request ${status.toUpperCase()}`,
-    message: `Your return request for Order #${returnReq.order ? (returnReq.order.orderNumber || returnReq.order.order_number) : returnReq.order_id} has been ${status}.${resolutionNote}${customNotes}`,
-    type: 'order',
-    metadata: { return_request_id: returnReq.id, status, resolution, notes },
-  });
 
   return returnReq;
 };

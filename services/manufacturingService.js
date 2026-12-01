@@ -11,7 +11,6 @@ const {
   Inventory,
   StockMovement,
   User,
-  Notification,
 } = require('../models');
 
 // ==========================================
@@ -171,24 +170,6 @@ const updateManufacturingStatus = async (id, status, userId = null) => {
             referenceId: order.id,
             reference_id: order.id,
             reason: `Batch #${order.orderNumber || order.order_number} completed: ${addUnits} units manufactured and added to warehouse inventory`,
-          },
-          { transaction: t }
-        );
-
-        // Notify
-        const notifyUserId = userId || order.assignedWorkerId || 95;
-        await Notification.create(
-          {
-            userId: notifyUserId,
-            user_id: notifyUserId,
-            title: 'Batch Finished & Inventory Credited',
-            message: `Manufacturing Batch #${order.orderNumber || order.order_number} for ${order.product?.name || 'Garment'} (${addUnits} units) completed and stocked into warehouse inventory.`,
-            type: 'manufacturing',
-            metadata: {
-              manufacturing_order_id: order.id,
-              added_quantity: addUnits,
-              new_stock: newTotalStock,
-            },
           },
           { transaction: t }
         );

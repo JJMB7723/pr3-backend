@@ -1,7 +1,7 @@
 // services/paymentService.js – Payment Business Logic
 // ----------------------------------------------------
 
-const { sequelize, Payment, Order, Notification } = require('../models');
+const { sequelize, Payment, Order } = require('../models');
 
 /**
  * Initiate payment for an order
@@ -85,18 +85,6 @@ const verifyPayment = async ({ transaction_id, status = 'successful' }) => {
         order.orderStatus = 'confirmed';
         order.order_status = 'confirmed';
         await order.save({ transaction: t });
-
-        await Notification.create(
-          {
-            userId: order.user_id,
-            user_id: order.user_id,
-            title: 'Payment Received',
-            message: `Payment of LKR ${payment.amount} for Order #${order.orderNumber || order.order_number} was successfully verified.`,
-            type: 'payment',
-            metadata: { order_id: order.id, transaction_id },
-          },
-          { transaction: t }
-        );
       }
     }
 

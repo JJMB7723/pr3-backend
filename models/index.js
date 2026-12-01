@@ -24,7 +24,6 @@ const StockMovement = require('./StockMovement');
 const ManufacturingOrder = require('./ManufacturingOrder');
 const ProductionRecord = require('./ProductionRecord');
 const QualityInspection = require('./QualityInspection');
-const Notification = require('./Notification');
 const Coupon = require('./Coupon');
 
 // ==========================================
@@ -333,21 +332,7 @@ QualityInspection.belongsTo(User, {
   as: 'inspector',
 });
 
-// ==========================================
-// 9. Notifications
-// ==========================================
-User.hasMany(Notification, {
-  foreignKey: 'user_id',
-  as: 'notifications',
-  onDelete: 'CASCADE',
-  onUpdate: 'CASCADE',
-});
-Notification.belongsTo(User, {
-  foreignKey: 'user_id',
-  as: 'user',
-});
-
-// Export all 20 models and the sequelize instance
+// Export all models and the sequelize instance
 module.exports = {
   sequelize,
   User,
@@ -369,6 +354,5 @@ module.exports = {
   ManufacturingOrder,
   ProductionRecord,
   QualityInspection,
-  Notification,
   Coupon,
 };

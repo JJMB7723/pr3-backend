@@ -9,7 +9,6 @@ const {
   Product,
   Category,
   StockMovement,
-  Notification,
 } = require('../models');
 
 /**
@@ -135,21 +134,6 @@ const adjustStock = async (userId, { product_variant_id, quantity, reason, type 
       },
       { transaction: t }
     );
-
-    // If new stock is low, generate alert
-    if (newStock <= 5) {
-      await Notification.create(
-        {
-          userId,
-          user_id: userId,
-          title: 'Low Stock Alert',
-          message: `Product variant (ID: ${product_variant_id}) is down to ${newStock} units.`,
-          type: 'inventory',
-          metadata: { variant_id: product_variant_id, current_stock: newStock },
-        },
-        { transaction: t }
-      );
-    }
 
     return {
       inventory,

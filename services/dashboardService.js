@@ -13,7 +13,6 @@ const {
   ManufacturingOrder,
   Delivery,
   ReturnRequest,
-  Notification,
   BusinessProfile,
   SupplierProfile,
 } = require('../models');
@@ -175,10 +174,9 @@ const getDashboardStats = async (userId, userRole) => {
   }
 
   // 5. CUSTOMER DASHBOARD
-  const [orders, returns, unreadNotifications] = await Promise.all([
+  const [orders, returns] = await Promise.all([
     Order.findAll({ where: { user_id: userId }, attributes: ['id', 'total_amount', 'status'] }),
     ReturnRequest.count({ where: { user_id: userId } }),
-    Notification.count({ where: { user_id: userId, is_read: false } }),
   ]);
 
   const totalSpent = orders.reduce((sum, o) => sum + parseFloat(o.total_amount), 0);
@@ -189,7 +187,6 @@ const getDashboardStats = async (userId, userRole) => {
       total_orders: orders.length,
       total_spent_lkr: parseFloat(totalSpent.toFixed(2)),
       active_returns: returns,
-      unread_notifications: unreadNotifications,
     },
   };
 };

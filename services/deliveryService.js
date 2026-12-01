@@ -9,7 +9,6 @@ const {
   ProductVariant,
   Product,
   User,
-  Notification,
 } = require('../models');
 
 const VALID_DELIVERY_STATUSES = ['assigned', 'picked_up', 'in_transit', 'delivered', 'failed'];
@@ -62,32 +61,6 @@ const createDelivery = async ({ order_id, delivery_staff_id, notes }) => {
     order.orderStatus = 'shipped';
     order.order_status = 'shipped';
     await order.save({ transaction: t });
-
-    // Notify customer
-    await Notification.create(
-      {
-        userId: order.user_id,
-        user_id: order.user_id,
-        title: 'Order Dispatched',
-        message: `Your order #${order.orderNumber || order.order_number} has been dispatched. Tracking number: ${trackingNumber}.`,
-        type: 'delivery',
-        metadata: { order_id: order.id, tracking_number: trackingNumber },
-      },
-      { transaction: t }
-    );
-
-    // Notify delivery personnel
-    await Notification.create(
-      {
-        userId: delivery_staff_id,
-        user_id: delivery_staff_id,
-        title: 'New Delivery Assignment',
-        message: `You have been assigned to deliver Order #${order.orderNumber || order.order_number}.`,
-        type: 'delivery',
-        metadata: { delivery_id: delivery.id, order_id: order.id },
-      },
-      { transaction: t }
-    );
 
     return delivery;
   });
@@ -230,18 +203,6 @@ const updateDeliveryStatus = async (deliveryId, userId, userRole, newStatus) => 
         delivery.order.order_status = targetOrderStatus;
         await delivery.order.save({ transaction: t });
       }
-
-      await Notification.create(
-        {
-          userId: delivery.order.user_id,
-          user_id: delivery.order.user_id,
-          title: `Delivery Update: ${newStatus.toUpperCase()}`,
-          message: `Delivery status for Order #${delivery.order.orderNumber || delivery.order.order_number} is now: ${newStatus}.`,
-          type: 'delivery',
-          metadata: { delivery_id: delivery.id, order_id: delivery.order.id, status: newStatus },
-        },
-        { transaction: t }
-      );
     }
 
     return delivery;

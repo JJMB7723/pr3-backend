@@ -14,7 +14,6 @@ const {
   Payment,
   Delivery,
   StockMovement,
-  Notification,
 } = require('../models');
 const generateOrderNumber = require('../utils/generateOrderNumber');
 const pricingService = require('./pricingService');
@@ -206,19 +205,6 @@ const createOrderFromCart = async (userId, shippingDetails = {}) => {
       { transaction: t }
     );
 
-    // 7. Notify user
-    await Notification.create(
-      {
-        userId,
-        user_id: userId,
-        title: 'Order Placed Successfully',
-        message: `Your order #${orderNumber} has been received and is being processed.`,
-        type: 'order',
-        metadata: { order_id: order.id, order_number: orderNumber },
-      },
-      { transaction: t }
-    );
-
     return order.id;
   });
 
@@ -363,16 +349,6 @@ const updateOrderStatus = async (orderId, newStatus) => {
     });
   }
 
-  // Create notification for user
-  await Notification.create({
-    userId: order.user_id,
-    user_id: order.user_id,
-    title: `Order Status Updated: ${newStatus.toUpperCase()}`,
-    message: `Your order #${order.orderNumber || order.order_number} status is now: ${newStatus}.`,
-    type: 'order',
-    metadata: { order_id: order.id, status: newStatus },
-  });
-
   return order;
 };
 
@@ -444,18 +420,6 @@ const cancelOrder = async (orderId, requestingUserId, userRole) => {
         );
       }
     }
-
-    await Notification.create(
-      {
-        userId: order.user_id,
-        user_id: order.user_id,
-        title: 'Order Cancelled',
-        message: `Your order #${order.orderNumber || order.order_number} has been cancelled and items have been restored.`,
-        type: 'order',
-        metadata: { order_id: order.id },
-      },
-      { transaction: t }
-    );
 
     return {
       message: 'Order cancelled successfully. Stock has been restored.',

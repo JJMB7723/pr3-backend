@@ -20,7 +20,6 @@ const returnRoutes = require('./routes/returnRoutes');
 const supplierRoutes = require('./routes/supplierRoutes');
 const quotationRoutes = require('./routes/quotationRoutes');
 const manufacturingRoutes = require('./routes/manufacturingRoutes');
-const notificationRoutes = require('./routes/notificationRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
 const { notFoundHandler, errorHandler } = require('./middlewares/errorMiddleware');
 
@@ -58,7 +57,6 @@ app.use('/api/returns', returnRoutes);
 app.use('/api/suppliers', supplierRoutes);
 app.use('/api/quotations', quotationRoutes);
 app.use('/api/manufacturing', manufacturingRoutes);
-app.use('/api/notifications', notificationRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 
 // Root-level aliases for frontend resilience
