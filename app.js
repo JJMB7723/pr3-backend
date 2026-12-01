@@ -18,7 +18,6 @@ const paymentRoutes = require('./routes/paymentRoutes');
 const deliveryRoutes = require('./routes/deliveryRoutes');
 const returnRoutes = require('./routes/returnRoutes');
 const supplierRoutes = require('./routes/supplierRoutes');
-const quotationRoutes = require('./routes/quotationRoutes');
 const manufacturingRoutes = require('./routes/manufacturingRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
 const { notFoundHandler, errorHandler } = require('./middlewares/errorMiddleware');
@@ -55,7 +54,6 @@ app.use('/api/payments', paymentRoutes);
 app.use('/api/deliveries', deliveryRoutes);
 app.use('/api/returns', returnRoutes);
 app.use('/api/suppliers', supplierRoutes);
-app.use('/api/quotations', quotationRoutes);
 app.use('/api/manufacturing', manufacturingRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 
