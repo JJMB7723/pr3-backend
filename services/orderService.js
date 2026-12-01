@@ -316,6 +316,13 @@ const updateOrderStatus = async (orderId, newStatus) => {
     throw error;
   }
 
+  const existingStatus = (order.orderStatus || order.order_status || '').toLowerCase();
+  if (existingStatus === 'cancelled') {
+    const error = new Error('Cancelled orders cannot be modified.');
+    error.statusCode = 400;
+    throw error;
+  }
+
   order.orderStatus = newStatus;
   order.order_status = newStatus;
   await order.save();
